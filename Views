@@ -1,0 +1,62 @@
+create database companyDB;
+use companyDB;
+Create table Employee
+(
+    Emp_ID Int unique,
+    Emp_Name Varchar(50),
+    Emp_Dep Varchar(50),
+    Emp_Sal Decimal(10,2)
+);
+Insert into Employee Values
+(101,'Arun','HR',30000),
+(102,'Priya','IT',40000),
+(103,'Kumar','Sales',35000);
+
+select * from employee;
+
+OUTPUT:
+Emp_ID   Emp_Name   Emp_Dep   Emp_Sal
+101      Arun        HR        30000
+102      Priya       IT        40000
+103      Kumar       Sales     35000
+
+
+Create view Emp_View AS
+Select Emp_ID, Emp_Name, Emp_Dep
+From Employee;
+
+Select * from Emp_View;
+
+
+OUTPUT:
+Emp_ID   Emp_Name   Emp_Dep
+101      Arun        HR        
+102      Priya       IT        
+103      Kumar       Sales  
+
+Insert into Emp_View values
+(101,'Ravi','Finance');
+
+Insert into Emp_View values
+(104,'Rani','Finance');
+Update Emp_Voiew
+Set Emp_ID =105
+Where Emp_ID = 104
+
+Select * from Emp_View;
+
+OUTPUT:
+Emp_ID   Emp_Name   Emp_Dep   
+101      Arun        HR        
+102      Priya       IT        
+103      Kumar       Sales     
+105      Rani        Finance
+
+Select * from Employee;
+
+OUTPUT:
+Emp_ID   Emp_Name   Emp_Dep   Emp_Sal
+101      Arun        HR        30000
+102      Priya       IT        40000
+103      Kumar       Sales     35000
+105      Rani        Finance   NULL
